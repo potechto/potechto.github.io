@@ -1,6 +1,49 @@
 # Ralph John Santos Portfolio - Current Handover
 
-Last updated: 2026-08-18
+Last updated: 2026-09-28
+
+
+## Final UI State - v27 (2026-09-28)
+
+This is the current visual baseline to preserve unless the user explicitly asks for a redesign.
+
+Final design decisions:
+
+- Keep the existing floating profile photo animation.
+- Keep the slow blinking `click • photo` helper.
+- Do NOT restore human, cartoon, mini-person, or avatar background characters.
+- Use only subtle premium CSS 3D ambient effects (glass orbs, rings, cubes, panels, depth/parallax).
+- Contact Me decorative 3D effects must remain clipped INSIDE the Contact Me modal card.
+- Contact Me has exactly five cards and uses a centered pyramid layout on desktop: three cards on the first row and two centered cards on the second row.
+- On mobile, Contact Me cards return to one column.
+- TikTok has been removed from Contact Me and should stay removed unless the user explicitly asks to restore it.
+- The active resume remains `Resources/resume.pdf`; the public download name remains `Ralph_John_Santos_Resume.pdf`.
+- The 3D system is intentionally CSS-only. Avoid adding GIFs, videos, WebGL, Three.js, or heavy animation libraries unless specifically requested.
+
+Files changed for v27:
+
+- `css/style.css` - centered 3+2 Contact Me pyramid layout and existing 3D system.
+- `css/responsive.css` - mobile reset for Contact Me grid placement.
+- `index.html` - stylesheet cache version bumped to v27.
+- `pages/certificates.html` - shared stylesheet cache version bumped to v27.
+- `PORTFOLIO_HANDOVER_CURRENT.md` - final handover refresh.
+
+Recommended final commit message:
+
+`Polish contact layout and finalize portfolio handover`
+
+After applying the final ZIP to the main local repository, verify locally, then run:
+
+```powershell
+git status
+git add index.html css/style.css css/responsive.css pages/certificates.html PORTFOLIO_HANDOVER_CURRENT.md Resources/resume.pdf
+git commit -m "Polish contact layout and finalize portfolio handover"
+git push origin main
+```
+
+If `Resources/resume.pdf` is already tracked with no current change, Git will simply ignore it during the commit.
+
+---
 
 ## Project Identity
 
@@ -397,3 +440,20 @@ Avoid copying corrupted special characters into this file.
 ---
 
 END OF HANDOVER
+
+## v25 - Human Avatar Ambient Animation Upgrade
+- Replaced v24 abstract CSS stick-style characters with articulated SVG human avatars.
+- Each avatar uses `assets/profile/pic1.png` as Ralph's face, clipped into the head, with a professional navy/blue outfit matching the portfolio.
+- Hero: human-like slow card throw + scattered work cards.
+- Projects: human-like walking cycle with work bag.
+- Contact Me: phone animation moved INSIDE `.contact-modal-card`; it never floats outside the modal container.
+- Certificates: seated human-like reader reviewing a certificate at a desk.
+- Motion remains subtle, responsive, pointer-event free, and respects `prefers-reduced-motion`.
+- Cache-busted CSS references to v25.
+
+## V26 visual direction (2026-09-28)
+- Removed all v24/v25 human/character animation experiments.
+- Replaced them with lightweight CSS-only 3D ambient effects: glass cubes, rings, orbs, floating panels, perspective grid, and stacked certificate slabs.
+- Contact decoration is strictly inside `.contact-modal-card` and clipped by `overflow:hidden`.
+- Existing floating profile photo and blinking `click • photo` treatment remain unchanged.
+- TikTok remains removed; `Resources/resume.pdf` remains the active downloadable resume.

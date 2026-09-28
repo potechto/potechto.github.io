@@ -321,6 +321,12 @@ body.project-mode .footer{
         grid-template-columns: 1fr !important;
     }
 
+    .contact-grid .contact-card,
+    .contact-grid .contact-card:nth-child(4),
+    .contact-grid .contact-card:nth-child(5){
+        grid-column: 1 !important;
+    }
+
     .project-modal-card{
         width: 100% !important;
         max-height: 92svh !important;

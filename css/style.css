@@ -449,8 +449,21 @@ padding: 8px 12px;
 .contact-grid{
     margin-top: 45px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 22px;
+}
+
+/* Five contact cards: 3 on top, 2 centered below (pyramid layout). */
+.contact-grid .contact-card{
+    grid-column: span 2;
+}
+
+.contact-grid .contact-card:nth-child(4){
+    grid-column: 2 / span 2;
+}
+
+.contact-grid .contact-card:nth-child(5){
+    grid-column: 4 / span 2;
 }
 
 .contact-card{
@@ -521,6 +534,12 @@ padding: 8px 12px;
 
     .contact-grid{
         grid-template-columns: 1fr;
+    }
+
+    .contact-grid .contact-card,
+    .contact-grid .contact-card:nth-child(4),
+    .contact-grid .contact-card:nth-child(5){
+        grid-column: 1;
     }
 
 }
@@ -1344,5 +1363,403 @@ body::-webkit-scrollbar{
     background: rgba(124,58,237,0.16);
 }
 
+/* =========================================================
+   PREMIUM 3D AMBIENT SYSTEM - v26
+   Lightweight CSS-only depth effects. No characters, GIFs,
+   video, WebGL, or external animation libraries are required.
+========================================================= */
+.hero,
+.projects,
+.cert-page,
+.contact-modal-card{
+    isolation:isolate;
+}
 
+.hero,
+.projects,
+.cert-page{
+    position:relative;
+    overflow:hidden;
+}
 
+.hero > :not(.ambient-scene),
+.projects > :not(.ambient-scene),
+.cert-page > :not(.ambient-scene),
+.contact-modal-card > :not(.ambient-scene){
+    position:relative;
+    z-index:2;
+}
+
+.ambient-scene{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+    user-select:none;
+    perspective:1100px;
+    transform-style:preserve-3d;
+}
+
+/* ---------- shared 3D materials ---------- */
+.depth-orb{
+    position:absolute;
+    width:170px;
+    aspect-ratio:1;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.45) 0 5%, transparent 17%),
+        radial-gradient(circle at 35% 30%, rgba(125,211,252,.24), rgba(124,58,237,.10) 48%, rgba(2,6,23,.02) 72%);
+    border:1px solid rgba(186,230,253,.18);
+    box-shadow:
+        inset -18px -22px 40px rgba(15,23,42,.28),
+        inset 12px 12px 28px rgba(255,255,255,.05),
+        0 25px 70px rgba(56,189,248,.10);
+    backdrop-filter:blur(2px);
+    animation:orbFloat 11s ease-in-out infinite;
+}
+
+.orbit-ring{
+    position:absolute;
+    width:190px;
+    height:190px;
+    border:2px solid rgba(125,211,252,.20);
+    border-left-color:rgba(167,139,250,.55);
+    border-right-color:rgba(56,189,248,.42);
+    border-radius:50%;
+    box-shadow:0 0 26px rgba(56,189,248,.08), inset 0 0 22px rgba(124,58,237,.05);
+    transform-style:preserve-3d;
+    animation:ringOrbit 16s linear infinite;
+}
+
+.glass-panel{
+    position:absolute;
+    width:150px;
+    height:96px;
+    padding:18px;
+    border-radius:18px;
+    border:1px solid rgba(186,230,253,.18);
+    background:linear-gradient(145deg, rgba(30,41,59,.34), rgba(124,58,237,.08));
+    box-shadow:0 25px 60px rgba(2,6,23,.20), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(8px);
+    transform-style:preserve-3d;
+}
+
+.glass-panel span{
+    display:block;
+    height:6px;
+    margin-bottom:10px;
+    border-radius:999px;
+    background:linear-gradient(90deg, rgba(125,211,252,.45), rgba(167,139,250,.18));
+}
+.glass-panel span:nth-child(2){width:72%;}
+.glass-panel span:nth-child(3){width:48%;}
+
+.glass-cube,
+.mini-cube{
+    --cube-size:110px;
+    position:absolute;
+    width:var(--cube-size);
+    height:var(--cube-size);
+    transform-style:preserve-3d;
+}
+
+.mini-cube{--cube-size:62px;}
+
+.cube-face{
+    position:absolute;
+    inset:0;
+    border:1px solid rgba(186,230,253,.25);
+    background:linear-gradient(145deg, rgba(56,189,248,.07), rgba(124,58,237,.12));
+    box-shadow:inset 0 0 28px rgba(125,211,252,.035);
+    backdrop-filter:blur(2px);
+}
+
+.cube-front{transform:translateZ(calc(var(--cube-size) / 2));}
+.cube-back{transform:rotateY(180deg) translateZ(calc(var(--cube-size) / 2));}
+.cube-right{transform:rotateY(90deg) translateZ(calc(var(--cube-size) / 2));}
+.cube-left{transform:rotateY(-90deg) translateZ(calc(var(--cube-size) / 2));}
+.cube-top{transform:rotateX(90deg) translateZ(calc(var(--cube-size) / 2));}
+.cube-bottom{transform:rotateX(-90deg) translateZ(calc(var(--cube-size) / 2));}
+
+/* ---------- hero ---------- */
+.hero-3d-scene::before{
+    content:"";
+    position:absolute;
+    width:60vw;
+    height:60vw;
+    max-width:720px;
+    max-height:720px;
+    left:50%;
+    top:45%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(56,189,248,.055), transparent 67%);
+    filter:blur(10px);
+}
+
+.hero-orb-one{left:7%;top:16%;width:118px;opacity:.58;animation-delay:-3s;}
+.hero-orb-two{right:9%;bottom:12%;width:86px;opacity:.42;animation-duration:13s;animation-delay:-7s;}
+
+.hero-ring-one{right:7%;top:11%;transform:rotateX(68deg) rotateZ(18deg);opacity:.58;}
+.hero-ring-two{left:5%;bottom:5%;width:125px;height:125px;transform:rotateX(74deg) rotateY(25deg);opacity:.34;animation-duration:21s;animation-direction:reverse;}
+
+.hero-cube{
+    left:clamp(28px,8vw,120px);
+    bottom:clamp(48px,9vh,100px);
+    opacity:.44;
+    animation:cubeDrift 18s ease-in-out infinite;
+}
+
+.hero-panel{
+    opacity:.30;
+    animation:panelFloat 12s ease-in-out infinite;
+}
+.hero-panel-one{right:11%;top:26%;transform:rotateY(-24deg) rotateX(8deg) rotateZ(5deg);}
+.hero-panel-two{left:12%;top:18%;width:112px;height:72px;transform:rotateY(28deg) rotateX(-6deg) rotateZ(-7deg);animation-delay:-6s;}
+
+/* Give the main portrait a little more dimensionality without changing its float animation. */
+.hero-image{
+    perspective:900px;
+    transform-style:preserve-3d;
+    box-shadow:0 25px 70px rgba(2,6,23,.28), 0 0 40px rgba(56,189,248,.07);
+}
+.hero-image::after{
+    content:"";
+    position:absolute;
+    inset:7%;
+    z-index:3;
+    pointer-events:none;
+    border-radius:inherit;
+    background:linear-gradient(125deg, rgba(255,255,255,.13), transparent 28%, transparent 68%, rgba(125,211,252,.07));
+    mix-blend-mode:screen;
+    opacity:.55;
+}
+
+/* ---------- projects ---------- */
+.projects-3d-scene{opacity:.75;}
+
+.perspective-grid{
+    position:absolute;
+    left:-20%;
+    right:-20%;
+    bottom:-27%;
+    height:54%;
+    opacity:.25;
+    background-image:
+        linear-gradient(rgba(125,211,252,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125,211,252,.12) 1px, transparent 1px);
+    background-size:52px 52px;
+    transform:rotateX(68deg) translateZ(-80px);
+    transform-origin:center top;
+    mask-image:linear-gradient(to bottom, transparent, #000 20%, #000 72%, transparent);
+}
+
+.projects-orb{right:4%;top:12%;width:120px;opacity:.38;animation-duration:14s;}
+.project-ring{left:-50px;top:22%;width:175px;height:175px;opacity:.30;transform:rotateX(65deg) rotateY(20deg);}
+.project-cube{right:7%;bottom:8%;--cube-size:82px;opacity:.30;animation:cubeSpin 20s linear infinite;}
+
+.project-float-panel{opacity:.22;}
+.project-float-panel.panel-a{left:4%;bottom:13%;transform:rotateY(34deg) rotateX(8deg) rotateZ(-4deg);animation:panelFloat 14s ease-in-out infinite;}
+.project-float-panel.panel-b{right:8%;top:33%;width:120px;height:78px;transform:rotateY(-28deg) rotateX(-7deg) rotateZ(5deg);animation:panelFloat 17s ease-in-out infinite reverse;}
+
+/* Real 3D card feel while keeping text readable. */
+.project-card,
+.contact-card,
+.cert-card{
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    will-change:transform;
+}
+
+.project-card::after,
+.contact-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    opacity:0;
+    background:linear-gradient(120deg, transparent 18%, rgba(255,255,255,.09) 38%, transparent 58%);
+    transform:translateX(-55%);
+    transition:opacity .35s ease, transform .65s ease;
+}
+
+.project-card:hover,
+.contact-card:hover,
+.cert-card:hover{
+    transform:perspective(900px) rotateX(2.5deg) rotateY(-3.5deg) translateY(-8px) translateZ(10px);
+    box-shadow:0 24px 50px rgba(2,6,23,.34), 0 0 24px rgba(56,189,248,.08);
+}
+
+.project-card:hover::after,
+.contact-card:hover::after{
+    opacity:1;
+    transform:translateX(52%);
+}
+
+.project-card img,
+.project-card h3,
+.project-card p,
+.project-card span,
+.contact-card > *,
+.cert-card > *{
+    transform:translateZ(14px);
+}
+
+/* ---------- Contact Me: all 3D decoration stays inside the modal card ---------- */
+.contact-modal-card{
+    position:relative;
+    overflow:hidden !important;
+    perspective:1000px;
+}
+
+.contact-3d-scene{
+    position:absolute !important;
+    inset:0 !important;
+    border-radius:inherit;
+    opacity:.78;
+}
+
+.contact-glass-orb{
+    position:absolute;
+    width:155px;
+    height:155px;
+    right:-55px;
+    bottom:-52px;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at 28% 24%, rgba(255,255,255,.30), transparent 12%),
+        radial-gradient(circle at 42% 40%, rgba(56,189,248,.20), rgba(124,58,237,.07) 52%, transparent 72%);
+    border:1px solid rgba(186,230,253,.15);
+    box-shadow:inset -20px -22px 35px rgba(2,6,23,.23), 0 0 38px rgba(56,189,248,.08);
+    animation:contactOrbFloat 9s ease-in-out infinite;
+}
+
+.contact-ring-one{right:22px;top:24px;width:115px;height:115px;opacity:.32;transform:rotateX(66deg) rotateY(14deg);}
+.contact-ring-two{left:18px;bottom:24px;width:78px;height:78px;opacity:.18;transform:rotateX(76deg) rotateY(-22deg);animation-duration:19s;animation-direction:reverse;}
+.contact-cube{right:46px;bottom:42px;opacity:.28;animation:cubeSpin 18s linear infinite reverse;}
+
+.contact-grid,
+.contact-modal-card .section-header,
+.contact-modal-card .close-modal{
+    position:relative;
+    z-index:2;
+}
+
+/* ---------- certificates ---------- */
+.certificates-3d-scene{
+    position:fixed;
+    opacity:.70;
+}
+
+.cert-3d-stack{
+    position:absolute;
+    width:130px;
+    height:88px;
+    transform-style:preserve-3d;
+    animation:stackFloat 11s ease-in-out infinite;
+}
+.cert-3d-stack span{
+    position:absolute;
+    inset:0;
+    border-radius:12px;
+    border:1px solid rgba(186,230,253,.18);
+    background:linear-gradient(145deg, rgba(30,41,59,.28), rgba(124,58,237,.07));
+    box-shadow:0 20px 35px rgba(2,6,23,.16);
+}
+.cert-3d-stack span:nth-child(1){transform:translateZ(24px) translate(0,-10px);}
+.cert-3d-stack span:nth-child(2){transform:translateZ(12px) translate(8px,0);opacity:.72;}
+.cert-3d-stack span:nth-child(3){transform:translateZ(0) translate(16px,10px);opacity:.45;}
+.cert-stack-one{right:6%;top:18%;transform:rotateY(-28deg) rotateX(9deg) rotateZ(5deg);opacity:.52;}
+.cert-stack-two{left:3%;bottom:12%;width:100px;height:68px;transform:rotateY(30deg) rotateX(-8deg) rotateZ(-7deg);opacity:.32;animation-delay:-5s;}
+.certificate-ring{right:-45px;bottom:7%;width:180px;height:180px;opacity:.24;transform:rotateX(72deg) rotateY(18deg);}
+.certificate-orb{left:6%;top:10%;width:92px;opacity:.26;}
+
+/* ---------- motion ---------- */
+@keyframes orbFloat{
+    0%,100%{transform:translate3d(0,0,0) scale(1) rotate(0deg);}
+    50%{transform:translate3d(12px,-16px,28px) scale(1.05) rotate(4deg);}
+}
+
+@keyframes ringOrbit{
+    from{transform:rotateX(68deg) rotateY(0deg) rotateZ(0deg);}
+    to{transform:rotateX(68deg) rotateY(360deg) rotateZ(360deg);}
+}
+
+@keyframes cubeDrift{
+    0%,100%{transform:rotateX(-18deg) rotateY(26deg) rotateZ(4deg) translate3d(0,0,0);}
+    50%{transform:rotateX(22deg) rotateY(205deg) rotateZ(-8deg) translate3d(14px,-20px,35px);}
+}
+
+@keyframes cubeSpin{
+    from{transform:rotateX(-18deg) rotateY(0deg) rotateZ(7deg);}
+    to{transform:rotateX(342deg) rotateY(360deg) rotateZ(367deg);}
+}
+
+@keyframes panelFloat{
+    0%,100%{margin-top:0;filter:brightness(.95);}
+    50%{margin-top:-16px;filter:brightness(1.08);}
+}
+
+@keyframes contactOrbFloat{
+    0%,100%{transform:translate3d(0,0,0) scale(1);}
+    50%{transform:translate3d(-14px,-12px,28px) scale(1.05);}
+}
+
+@keyframes stackFloat{
+    0%,100%{margin-top:0;filter:brightness(.96);}
+    50%{margin-top:-14px;filter:brightness(1.08);}
+}
+
+@media(max-width:900px){
+    .hero-cube{--cube-size:82px;left:3%;bottom:8%;opacity:.30;}
+    .hero-ring-one{right:-30px;opacity:.32;}
+    .hero-panel-one{right:2%;opacity:.20;transform:scale(.82) rotateY(-24deg) rotateX(8deg);}
+    .hero-panel-two{display:none;}
+    .projects-3d-scene{opacity:.52;}
+    .project-cube{right:2%;opacity:.22;}
+    .contact-glass-orb{width:125px;height:125px;right:-50px;bottom:-42px;}
+    .contact-cube{right:20px;bottom:28px;opacity:.20;}
+    .cert-stack-one{right:-25px;opacity:.30;}
+}
+
+@media(max-width:600px){
+    .hero-orb-one{left:-35px;top:17%;width:90px;opacity:.30;}
+    .hero-orb-two{right:-22px;bottom:10%;opacity:.25;}
+    .hero-ring-one{width:130px;height:130px;right:-55px;top:13%;opacity:.24;}
+    .hero-ring-two{display:none;}
+    .hero-cube{--cube-size:64px;left:-18px;bottom:7%;opacity:.22;}
+    .hero-panel-one{width:94px;height:62px;right:-26px;top:30%;opacity:.14;}
+    .perspective-grid{opacity:.14;background-size:38px 38px;}
+    .project-float-panel.panel-a{left:-42px;opacity:.12;transform:scale(.75) rotateY(34deg);}
+    .project-float-panel.panel-b{display:none;}
+    .project-ring{opacity:.15;}
+    .project-cube{--cube-size:58px;right:-22px;opacity:.15;}
+    .contact-ring-two{display:none;}
+    .contact-ring-one{right:-34px;top:12px;opacity:.18;}
+    .contact-cube{--cube-size:48px;right:4px;bottom:20px;opacity:.14;}
+    .contact-glass-orb{right:-70px;bottom:-64px;opacity:.65;}
+    .cert-stack-one{right:-55px;top:15%;transform:scale(.75) rotateY(-28deg);opacity:.19;}
+    .cert-stack-two{left:-50px;opacity:.16;}
+    .certificate-ring{right:-85px;opacity:.12;}
+    .certificate-orb{left:-35px;opacity:.16;}
+
+    .project-card:hover,
+    .contact-card:hover,
+    .cert-card:hover{
+        transform:translateY(-4px);
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .ambient-scene *,
+    .ambient-scene *::before,
+    .ambient-scene *::after,
+    .project-card,
+    .contact-card,
+    .cert-card{
+        animation:none !important;
+        transition:none !important;
+    }
+}
