@@ -193,7 +193,7 @@ const projectData = {
         image: "assets/thumbnails/blinkout.png",
 
         overview:
-            "An ongoing multiplayer PvP mobile staring contest game concept focused on competitive gameplay, multiplayer systems, progression mechanics, and interactive distraction-based features.",
+            "A multiplayer PvP mobile staring contest concept focused on competitive gameplay, progression mechanics, and interactive distractions. Development is paused.",
 
         features: [
             "Real-time multiplayer planning",
@@ -232,6 +232,101 @@ const projectData = {
             "Anti-cheat systems",
             "Expanded multiplayer systems",
             "Potential future public release"
+        ]
+    },
+
+    taskmate: {
+        title: "TaskMate — AI Personal Secretary",
+
+        type: "Personal / Android AI Productivity Project",
+
+        image: "assets/thumbnails/taskmate.webp",
+
+        overview: "An Android personal secretary that turns conversational requests into scheduled actions. TaskMate brings event creation, reminders, and follow-through into one place.",
+
+        features: [
+            "Conversational voice and text interaction",
+            "Event creation, updates, and cancellation",
+            "Scheduled reminders and rescheduling",
+            "Completion tracking for events and tasks",
+            "Calendar integration for scheduled events"
+        ],
+
+        role: "Founder and Lead Developer. I led product design, Android development, and the scheduling and reminder workflows.",
+
+        tools: [
+            "Kotlin",
+            "Android SDK",
+            "Firebase",
+            "OpenAI API (ChatGPT)",
+            "WorkManager",
+            "AlarmManager"
+        ],
+
+        workflow: "I organized development around the full event lifecycle: capture a voice or text request, confirm the event details, schedule the reminder, then support edits, cancellation, and completion.",
+
+        challenges: [
+            "Resolving ambiguous dates and missing details in conversational requests",
+            "Keeping reminders and calendar entries consistent when plans change",
+            "Handling Android background scheduling and notification permissions"
+        ],
+
+        learnings: [
+            "Confirming the date and time before scheduling makes conversational actions easier to trust",
+            "A single event lifecycle helps keep reminders, calendar entries, and completion status consistent"
+        ],
+
+        future: [
+            "Broader device testing for reminder delivery and rescheduling",
+            "Clearer handling of recurring events and time zones",
+            "More ways to review and manage upcoming events"
+        ]
+    },
+
+    tanimsuri: {
+        title: "TanimSuri — AI-Powered Crop Identification & Agricultural Guide",
+
+        type: "Personal / Android Agricultural Technology Project",
+
+        image: "assets/thumbnails/tanimsuri.png",
+
+        overview: "An Android agricultural guide that uses AI to help identify crops from photos and connect users to cultivation references. The app is in development.",
+
+        features: [
+            "AI-powered crop identification from photos",
+            "Agricultural libraries and cultivation guides",
+            "Practical farming tools",
+            "Authentication and cloud synchronization",
+            "Scan quota management that does not deduct personal scans for unsuccessful or uncertain results"
+        ],
+
+        role: "Founder and Lead Developer. I led the app's design, Android implementation, AI integration, and scan workflow testing.",
+
+        tools: [
+            "Kotlin",
+            "Android Studio",
+            "Firebase",
+            "Gemini AI",
+            "Cloudflare Workers"
+        ],
+
+        workflow: "I built the crop scan flow alongside the agricultural reference library, then tested how sign-in, synchronization, and quota handling interact with successful and unsuccessful scans.",
+
+        challenges: [
+            "Handling uncertain crop results without presenting guesses as reliable identifications",
+            "Keeping scan allowances consistent across retries and failures",
+            "Balancing AI usage limits with a practical identification workflow"
+        ],
+
+        learnings: [
+            "Uncertain results need a clear next step, not a confident label",
+            "Separating identification from quota updates helps guard against duplicate deductions"
+        ],
+
+        future: [
+            "Validate identification on a broader range of crops and field conditions",
+            "Expand locally relevant cultivation references and farming tools",
+            "Continue device testing and prepare for a future public release"
         ]
     },
 

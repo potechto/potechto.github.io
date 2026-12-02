@@ -1,6 +1,14 @@
 # Ralph John Santos Portfolio - Current Handover
 
-Last updated: 2026-09-28
+Last updated: 2026-12-02
+
+## v28 - Resume and Featured Projects (2026-12-02)
+
+- Replaced the existing Resources/resume.pdf with the owner-supplied PDF without altering its bytes. Keep the download filename Ralph_John_Santos_Resume.pdf and refresh the cache parameter on future replacements (current: v=20261202).
+- Added TaskMate and TanimSuri to the Featured Projects cards and detail modal. Kept the seven existing projects and marked BlinkOut development as paused.
+- Used original Android app icons for the two new projects. TanimSuri is described without claiming a public release or verified monetization.
+- Kept the existing 3D effects, About Me, Contact Me, Certificates, and modal behavior. Nine cards use three desktop columns, a centered final card in the two-column tablet layout, and one column on mobile.
+- Canonical checkout and deployment remain unchanged: the existing Source Code checkout and GitHub Pages from main at the repository root.
 
 
 ## Final UI State - v27 (2026-09-28)
